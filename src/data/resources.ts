@@ -21,6 +21,7 @@ export const categories = [
   "Images & Videos",
   "Testing & QA",
   "Hosting",
+  "Forms & Email",
 ];
 
 export const resourcesData: Resource[] = [
@@ -59,11 +60,15 @@ export const resourcesData: Resource[] = [
   { id: 151, title: "Claude Design", desc: "Generative UI design and rapid interactive artifact prototyping with Claude.", url: "https://claude.ai/", category: "Design & Prototyping", tags: ["AI", "Design", "Prototyping"], trending: true, newRelease: true },
   { id: 126, title: "Penpot", desc: "Open Source design and prototyping platform.", url: "https://penpot.app/", category: "Design & Prototyping", tags: ["Open Source", "Design"] },
   { id: 152, title: "OpenDesign", desc: "Open-source developer platform for Figma/sketch file inspection and design data APIs.", url: "https://opendesign.dev/", category: "Design & Prototyping", tags: ["Open Source", "Design", "API"], newRelease: true },
+  { id: 182, title: "Shots", desc: "Create amazing mockups for your apps, websites, designs, and screenshots.", url: "https://shots.so/", category: "Design & Prototyping", tags: ["Mockup", "Mockups", "Design", "Screenshots"], trending: true, chefsChoice: true },
+  { id: 186, title: "Social Proof Examples", desc: "Curated real-world social proof and trust-building UI examples grounded in psychology and conversion design.", url: "https://socialproofexamples.com/", category: "Design & Prototyping", tags: ["Inspiration", "Social Proof", "UI Patterns", "Conversion"], trending: true, chefsChoice: true },
 
   // --- Frontend Skills for Agents ---
   { id: 149, title: "UI/UX Pro Max Skill", desc: "Design intelligence AI skill for agents to generate complete design systems and prevent bad UI.", url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", category: "Frontend Skills for Agents", tags: ["AI Agents", "Design System", "Skills"], trending: true, newRelease: true },
   { id: 150, title: "Impeccable", desc: "Design language, commands, and detector rules giving AI coding agents frontend taste.", url: "https://github.com/pbakaus/impeccable", category: "Frontend Skills for Agents", tags: ["AI Agents", "Frontend", "Skills"], trending: true, newRelease: true },
   { id: 177, title: "Agent Skills by Jakub Krehel", desc: "Curated collection of practical skills and system prompts designed for coding agents.", url: "https://github.com/jakubkrehel/skills", category: "Frontend Skills for Agents", tags: ["AI Agents", "Prompts", "Skills"], trending: true, newRelease: true },
+  { id: 184, title: "Benji Taylor", desc: "Agent skills, Stageshow, and UI craft guides teaching coding agents to build realistic product interfaces.", url: "https://benji.org/", category: "Frontend Skills for Agents", tags: ["AI Agents", "Skills", "Design", "UI"], trending: true, newRelease: true },
+  { id: 189, title: "Prompt Motion", desc: "Curated library of AI motion graphics prompts, animations, and skills designed for coding agents.", url: "https://prompt-motion.com/", category: "Frontend Skills for Agents", tags: ["AI Agents", "Prompts", "Motion", "Animation"], trending: true, newRelease: true },
 
   // --- Typography & Fonts ---
   { id: 52, title: "Google Fonts", desc: "The #1 resource for free and easy-to-use webfonts.", url: "https://fonts.google.com/", category: "Typography & Fonts", tags: ["Fonts", "Free"], chefsChoice: true },
@@ -86,6 +91,7 @@ export const resourcesData: Resource[] = [
   { id: 163, title: "Happy Hues", desc: "Curated color palettes presented with context on real UI component states.", url: "https://www.happyhues.co/", category: "Colors & Gradients", tags: ["Colors", "UI", "Palettes"] },
 
   // --- Icons & Logos ---
+  { id: 185, title: "SVG Repo", desc: "500,000+ free SVG vectors and icons for commercial use with customizable styles.", url: "https://www.svgrepo.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "Vectors", "Free"], trending: true, chefsChoice: true },
   { id: 112, title: "Lucide Icons", desc: "Beautiful & consistent icon toolkit made by the community.", url: "https://lucide.dev/", category: "Icons & Logos", tags: ["Icons", "SVG"], trending: true },
   { id: 79, title: "Phosphor Icons", desc: "Beautiful, boxy SVG icon set with customizable thickness.", url: "https://phosphoricons.com/", category: "Icons & Logos", tags: ["Icons", "SVG"] },
   { id: 179, title: "LogoGG", desc: "Curated archive of modern startup logos, wordmarks, and visual brands.", url: "https://logogg.com/", category: "Icons & Logos", tags: ["Logo", "Branding", "Inspiration"], trending: true, newRelease: true },
@@ -94,6 +100,7 @@ export const resourcesData: Resource[] = [
   { id: 78, title: "Heroicons", desc: "A 230-pieces icon set by the makers of Tailwind CSS.", url: "https://heroicons.com/", category: "Icons & Logos", tags: ["Icons", "Tailwind"] },
   { id: 158, title: "Remix Icon", desc: "Open-source neutral style system symbols elaborately crafted for designers and developers.", url: "https://remixicon.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "Open Source"], trending: true },
   { id: 159, title: "Iconoir", desc: "Open-source library with 1600+ unique SVG icons designed on a 24x24 grid.", url: "https://iconoir.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "React"] },
+  { id: 183, title: "RealFaviconGenerator", desc: "The ultimate favicon generator for all platforms, browsers, and mobile devices.", url: "https://realfavicongenerator.net/", category: "Icons & Logos", tags: ["Icons", "Favicon", "Generator", "Branding"], trending: true, chefsChoice: true },
 
   // --- Images & Videos ---
   { id: 68, title: "Unsplash", desc: "The internet’s source of freely-usable images.", url: "https://unsplash.com/", category: "Images & Videos", tags: ["Photos", "Free"] },
@@ -118,4 +125,8 @@ export const resourcesData: Resource[] = [
   { id: 173, title: "EthioDeploy", desc: "Push to GitHub, deploy instantly. Built for developers with local Birr billing.", url: "https://ethiodeploy.com/", category: "Hosting", tags: ["Hosting", "Deployment", "Local"], newRelease: true, trending: true, chefsChoice: true },
   { id: 8, title: "Vercel", desc: "Develop. Preview. Ship. Optimized deployment platform for modern frontend teams.", url: "https://vercel.com", category: "Hosting", tags: ["Hosting", "Frontend", "Next.js"], trending: true, chefsChoice: true },
   { id: 172, title: "Netlify", desc: "Platform to deploy, scale, and automate modern web applications and static sites.", url: "https://www.netlify.com/", category: "Hosting", tags: ["Hosting", "Static", "CI/CD"] },
+
+  // --- Forms & Email ---
+  { id: 187, title: "Formspree", desc: "Form backend, API, and email service for HTML & React forms.", url: "https://formspree.io/", category: "Forms & Email", tags: ["Forms", "Backend", "API", "Email"], trending: true, chefsChoice: true },
+  { id: 188, title: "Resend", desc: "Email for developers. Deliver transactional emails and build templates with React Email.", url: "https://resend.com/", category: "Forms & Email", tags: ["Email", "React Email", "API", "Transactional"], trending: true, chefsChoice: true },
 ];
