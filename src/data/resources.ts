@@ -87,9 +87,9 @@ export const resourcesData: Resource[] = [
 
   // --- Typography & Fonts ---
   { id: 52, title: "Google Fonts", desc: "The #1 resource for free and easy-to-use webfonts.", url: "https://fonts.google.com/", category: "Typography & Fonts", tags: ["Fonts", "Free"], chefsChoice: true },
-  { id: 154, title: "UNCUT.wtf", desc: "A curated contemporary catalogue of open-source and free typefaces.", url: "https://uncut.wtf/", category: "Typography & Fonts", tags: ["Fonts", "Typefaces", "Contemporary"], trending: true, newRelease: true, chefsChoice: true },
+  { id: 154, title: "UNCUT.wtf", desc: "A curated contemporary catalogue of open-source and free typefaces.", url: "https://uncut.wtf/", category: "Typography & Fonts", tags: ["Fonts", "Typefaces", "Contemporary"], trending: true, newRelease: true },
   { id: 153, title: "Fontpair", desc: "Free font pairings, typography combinations, and design inspiration for creators.", url: "https://www.fontpair.co/", category: "Typography & Fonts", tags: ["Fonts", "Typography", "Pairings"], trending: true },
-  { id: 155, title: "Fontshare", desc: "Free quality font service by the Indian Type Foundry featuring modern web typefaces.", url: "https://www.fontshare.com/", category: "Typography & Fonts", tags: ["Fonts", "Typography", "Free"], trending: true },
+  { id: 155, title: "Fontshare", desc: "Free quality font service by the Indian Type Foundry featuring modern web typefaces.", url: "https://www.fontshare.com/", category: "Typography & Fonts", tags: ["Fonts", "Typography", "Free"], trending: true, chefsChoice: true },
   { id: 156, title: "Velvetyne Type Foundry", desc: "Open-source foundry creating contemporary, brutalist, and experimental typefaces.", url: "https://velvetyne.fr/", category: "Typography & Fonts", tags: ["Open Source", "Experimental", "Fonts"] },
   { id: 157, title: "Open Foundry", desc: "Curated open-source type directory with real-time browser preview controls.", url: "https://open-foundry.com/", category: "Typography & Fonts", tags: ["Open Source", "Directory", "Fonts"] },
   { id: 53, title: "Fontsquirrel", desc: "The best, 100% free fonts for commercial use.", url: "https://www.fontsquirrel.com/", category: "Typography & Fonts", tags: ["Fonts", "Free"] },
@@ -107,6 +107,7 @@ export const resourcesData: Resource[] = [
 
   // --- Icons & Logos ---
   { id: 185, title: "SVG Repo", desc: "500,000+ free SVG vectors and icons for commercial use with customizable styles.", url: "https://www.svgrepo.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "Vectors", "Free"], trending: true, chefsChoice: true },
+  { id: 201, title: "theSVG", desc: "8,100+ open-source brand SVG icons with npm, React, Vue, Svelte, CLI, CDN, and MCP support.", url: "https://thesvg.org/", category: "Icons & Logos", tags: ["Icons", "SVG", "Brand", "Open Source"], trending: true, newRelease: true, chefsChoice: true },
   { id: 112, title: "Lucide Icons", desc: "Beautiful & consistent icon toolkit made by the community.", url: "https://lucide.dev/", category: "Icons & Logos", tags: ["Icons", "SVG"], trending: true },
   { id: 79, title: "Phosphor Icons", desc: "Beautiful, boxy SVG icon set with customizable thickness.", url: "https://phosphoricons.com/", category: "Icons & Logos", tags: ["Icons", "SVG"] },
   { id: 179, title: "LogoGG", desc: "Curated archive of modern startup logos, wordmarks, and visual brands.", url: "https://logogg.com/", category: "Icons & Logos", tags: ["Logo", "Branding", "Inspiration"], trending: true, newRelease: true },
