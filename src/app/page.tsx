@@ -17,8 +17,11 @@ import {
   ChefHat,
   ChevronDown,
   Filter,
+  ArrowLeft,
+  ArrowRight,
+  GripVertical,
 } from "lucide-react";
-import { resourcesData, categories } from "@/data/resources";
+import { resourcesData, categories, type Resource } from "@/data/resources";
 import { AuthModal } from "@/components/AuthModal";
 import { useAuth } from "@/context/AuthContext";
 function UserAvatar({ photoURL }: { photoURL?: string | null }) {
@@ -119,9 +122,87 @@ export default function Home() {
   // UI Saved Drawer State
   const [isSavedDrawerOpen, setIsSavedDrawerOpen] = useState(false);
 
+  // Dev-mode Chef's Choice management
+  const isDev = process.env.NODE_ENV === "development";
+  const [resources, setResources] = useState<Resource[]>(resourcesData);
+  const [draggedChefId, setDraggedChefId] = useState<number | null>(null);
+
+  useEffect(() => {
+    setResources(resourcesData);
+  }, []);
+
+  const toggleChefsChoice = async (id: number) => {
+    if (!isDev) return;
+    setResources((prev) => {
+      const maxOrder = prev.reduce((max, r) => Math.max(max, r.chefsOrder ?? 0), 0);
+      return prev.map((r) => {
+        if (r.id !== id) return r;
+        if (r.chefsChoice) {
+          return { ...r, chefsChoice: false, chefsOrder: undefined };
+        }
+        return { ...r, chefsChoice: true, chefsOrder: maxOrder + 1 };
+      });
+    });
+    try {
+      await fetch("/api/dev/chefs-choice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "toggle", id }),
+      });
+    } catch (e) {
+      console.error("Failed to toggle Chef's Choice:", e);
+    }
+  };
+
+  const persistChefsOrder = async (orderedIds: number[]) => {
+    if (!isDev) return;
+    try {
+      await fetch("/api/dev/chefs-choice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "reorder", orderedIds }),
+      });
+    } catch (e) {
+      console.error("Failed to reorder Chef's Choice:", e);
+    }
+  };
+
+  const reorderChefsChoice = (fromId: number, toId: number) => {
+    if (!isDev || fromId === toId) return;
+    const currentChefs = resources
+      .filter((r) => r.chefsChoice)
+      .sort((a, b) => (a.chefsOrder ?? Number.MAX_SAFE_INTEGER) - (b.chefsOrder ?? Number.MAX_SAFE_INTEGER));
+    const fromIdx = currentChefs.findIndex((r) => r.id === fromId);
+    const toIdx = currentChefs.findIndex((r) => r.id === toId);
+    if (fromIdx === -1 || toIdx === -1) return;
+
+    const reordered = [...currentChefs];
+    const [moved] = reordered.splice(fromIdx, 1);
+    reordered.splice(toIdx, 0, moved);
+
+    const orderedIds = reordered.map((r) => r.id);
+    const orderMap = new Map(orderedIds.map((id, idx) => [id, idx + 1]));
+
+    setResources((prev) =>
+      prev.map((r) => (orderMap.has(r.id) ? { ...r, chefsOrder: orderMap.get(r.id) } : r))
+    );
+    void persistChefsOrder(orderedIds);
+  };
+
+  const moveChefsChoice = (id: number, direction: -1 | 1) => {
+    if (!isDev) return;
+    const currentChefs = resources
+      .filter((r) => r.chefsChoice)
+      .sort((a, b) => (a.chefsOrder ?? Number.MAX_SAFE_INTEGER) - (b.chefsOrder ?? Number.MAX_SAFE_INTEGER));
+    const idx = currentChefs.findIndex((r) => r.id === id);
+    const targetIdx = idx + direction;
+    if (idx === -1 || targetIdx < 0 || targetIdx >= currentChefs.length) return;
+    reorderChefsChoice(id, currentChefs[targetIdx].id);
+  };
+
   const filteredResources = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return resourcesData.filter((item) => {
+    const list = resources.filter((item) => {
       const matchesSearch =
         !query ||
         item.title.toLowerCase().includes(query) ||
@@ -148,11 +229,19 @@ export default function Home() {
 
       return matchesSearch && matchesCategory;
     });
-  }, [activeCategory, activeFilter, searchQuery, savedItems]);
+
+    if (activeFilter === "ChefsChoice") {
+      return [...list].sort(
+        (a, b) => (a.chefsOrder ?? Number.MAX_SAFE_INTEGER) - (b.chefsOrder ?? Number.MAX_SAFE_INTEGER)
+      );
+    }
+
+    return list;
+  }, [resources, activeCategory, activeFilter, searchQuery, savedItems]);
 
   const savedResourcesList = useMemo(() => {
-    return resourcesData.filter((item) => savedItems.includes(item.id));
-  }, [savedItems]);
+    return resources.filter((item) => savedItems.includes(item.id));
+  }, [resources, savedItems]);
 
   const toggleSave = async (id: number) => {
     if (user) {
@@ -437,22 +526,36 @@ export default function Home() {
 
         {/* Main Content Area */}
         <main className="flex-1 min-w-0">
-          <div className="mb-8 flex items-end justify-between border-b border-zinc-800/60 pb-5">
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-zinc-800/60 pb-5">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight mb-1 font-[family-name:var(--font-space-grotesk)]">
-                {activeFilter === "Saved"
-                  ? "Saved Resources"
-                  : activeFilter === "ChefsChoice"
-                  ? "Chef's Choice"
-                  : activeCategory === "All"
-                  ? "Explore Resources"
-                  : activeCategory}
-              </h1>
+              <div className="flex items-center gap-2.5 mb-1">
+                <h1 className="text-2xl font-bold tracking-tight font-[family-name:var(--font-space-grotesk)]">
+                  {activeFilter === "Saved"
+                    ? "Saved Resources"
+                    : activeFilter === "ChefsChoice"
+                    ? "Chef's Choice"
+                    : activeCategory === "All"
+                    ? "Explore Resources"
+                    : activeCategory}
+                </h1>
+                {isDev && (
+                  <span className="inline-flex items-center rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+                    DEV EDITOR
+                  </span>
+                )}
+              </div>
               <p className="text-xs font-mono text-zinc-500">
                 Showing {filteredResources.length} {filteredResources.length === 1 ? 'resource' : 'resources'}
                 {searchQuery && ` matching "${searchQuery}"`}
               </p>
             </div>
+            {isDev && (
+              <p className="text-[11px] font-mono text-zinc-500">
+                {activeFilter === "ChefsChoice"
+                  ? "Drag cards or use arrows to reorder • Click ChefHat to remove"
+                  : "Click ChefHat on any card to add/remove from Chef's Choice"}
+              </p>
+            )}
           </div>
 
           {filteredResources.length > 0 ? (
@@ -463,15 +566,34 @@ export default function Home() {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
             >
               <AnimatePresence>
-                {filteredResources.map((resource) => {
+                {filteredResources.map((resource, index) => {
                   const isSaved = savedItems.includes(resource.id);
+                  const canReorderChef = isDev && activeFilter === "ChefsChoice" && !searchQuery.trim();
                   return (
                     <motion.div
                       key={resource.id}
                       layout
                       variants={itemVariants}
                       whileHover={{ scale: 1.02, y: -2 }}
-                      className="group relative flex flex-col justify-between rounded-lg border border-zinc-800 bg-zinc-900/40 p-5 overflow-hidden transition-colors duration-200 hover:border-zinc-600 hover:bg-zinc-900/80 cursor-default"
+                      draggable={canReorderChef}
+                      onDragStart={() => {
+                        if (canReorderChef) setDraggedChefId(resource.id);
+                      }}
+                      onDragOver={(e) => {
+                        if (canReorderChef) e.preventDefault();
+                      }}
+                      onDrop={() => {
+                        if (canReorderChef && draggedChefId !== null) {
+                          reorderChefsChoice(draggedChefId, resource.id);
+                          setDraggedChefId(null);
+                        }
+                      }}
+                      onDragEnd={() => setDraggedChefId(null)}
+                      className={`group relative flex flex-col justify-between rounded-lg border bg-zinc-900/40 p-5 overflow-hidden transition-colors duration-200 hover:border-zinc-600 hover:bg-zinc-900/80 cursor-default ${
+                        draggedChefId === resource.id
+                          ? "border-amber-500/60 opacity-60"
+                          : "border-zinc-800"
+                      }`}
                     >
                       {/* Whole card clickable link overlay */}
                       <a
@@ -485,6 +607,14 @@ export default function Home() {
                       <div className="relative z-20 pointer-events-none">
                         <div className="flex justify-between items-start mb-3 pointer-events-auto">
                           <div className="flex items-center gap-1.5 flex-wrap">
+                            {canReorderChef && (
+                              <span
+                                title="Drag to reorder"
+                                className="inline-flex items-center text-zinc-500 cursor-grab active:cursor-grabbing"
+                              >
+                                <GripVertical className="h-3.5 w-3.5" />
+                              </span>
+                            )}
                             <span className="inline-flex items-center rounded border border-zinc-800 bg-zinc-950 px-2 py-0.5 text-[10px] font-mono text-zinc-400 group-hover:text-zinc-200 transition-colors">
                               {resource.category}
                             </span>
@@ -498,19 +628,69 @@ export default function Home() {
                               </span>
                             )}
                           </div>
-                          <button
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              toggleSave(resource.id);
-                            }}
-                            className={`p-1.5 rounded transition-colors ${
-                              isSaved ? 'text-foreground bg-zinc-800 border border-zinc-700' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60'
-                            }`}
-                            aria-label="Save resource"
-                          >
-                            {isSaved ? <Check className="h-3.5 w-3.5" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
-                          </button>
+                          <div className="flex items-center gap-1">
+                            {canReorderChef && (
+                              <>
+                                <button
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    moveChefsChoice(resource.id, -1);
+                                  }}
+                                  disabled={index === 0}
+                                  className="p-1.5 rounded text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                  title="Move earlier"
+                                  aria-label="Move earlier"
+                                >
+                                  <ArrowLeft className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    moveChefsChoice(resource.id, 1);
+                                  }}
+                                  disabled={index === filteredResources.length - 1}
+                                  className="p-1.5 rounded text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                                  title="Move later"
+                                  aria-label="Move later"
+                                >
+                                  <ArrowRight className="h-3.5 w-3.5" />
+                                </button>
+                              </>
+                            )}
+                            {isDev && (
+                              <button
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  e.stopPropagation();
+                                  void toggleChefsChoice(resource.id);
+                                }}
+                                className={`p-1.5 rounded transition-colors ${
+                                  resource.chefsChoice
+                                    ? "text-amber-300 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20"
+                                    : "text-zinc-500 hover:text-amber-300 hover:bg-zinc-800/60"
+                                }`}
+                                title={resource.chefsChoice ? "Remove from Chef's Choice" : "Add to Chef's Choice"}
+                                aria-label={resource.chefsChoice ? "Remove from Chef's Choice" : "Add to Chef's Choice"}
+                              >
+                                <ChefHat className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                            <button
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                toggleSave(resource.id);
+                              }}
+                              className={`p-1.5 rounded transition-colors ${
+                                isSaved ? 'text-foreground bg-zinc-800 border border-zinc-700' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60'
+                              }`}
+                              aria-label="Save resource"
+                            >
+                              {isSaved ? <Check className="h-3.5 w-3.5" /> : <BookmarkPlus className="h-3.5 w-3.5" />}
+                            </button>
+                          </div>
                         </div>
 
                         <div className="mt-2">
