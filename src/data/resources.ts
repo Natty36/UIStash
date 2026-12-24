@@ -14,6 +14,7 @@ export const categories = [
   "UI Components & Blocks",
   "Animations & 3D",
   "Design & Prototyping",
+  "Design Reference & Taste",
   "Frontend Skills for Agents",
   "Typography & Fonts",
   "Colors & Gradients",
@@ -56,12 +57,15 @@ export const resourcesData: Resource[] = [
   { id: 148, title: "Framer", desc: "Design and publish responsive, animated websites visually with zero code.", url: "https://www.framer.com/", category: "Design & Prototyping", tags: ["Design", "Website Builder", "Interactive"], trending: true, chefsChoice: true },
   { id: 106, title: "Relume Library", desc: "The world's largest Webflow and Figma component library.", url: "https://library.relume.io/", category: "Design & Prototyping", tags: ["Webflow", "Figma", "Wireframe"], chefsChoice: true },
   { id: 127, title: "Stitch by Google", desc: "A framework to build rich, connected user experiences across platforms.", url: "https://stitch.withgoogle.com/", category: "Design & Prototyping", tags: ["Design", "UI", "Google"] },
-  { id: 178, title: "Refero Styles", desc: "Curated real-world design styles, patterns, and visual references from top digital products.", url: "https://styles.refero.design/", category: "Design & Prototyping", tags: ["Inspiration", "Design", "UI Patterns"], trending: true },
   { id: 151, title: "Claude Design", desc: "Generative UI design and rapid interactive artifact prototyping with Claude.", url: "https://claude.ai/", category: "Design & Prototyping", tags: ["AI", "Design", "Prototyping"], trending: true, newRelease: true },
   { id: 126, title: "Penpot", desc: "Open Source design and prototyping platform.", url: "https://penpot.app/", category: "Design & Prototyping", tags: ["Open Source", "Design"] },
   { id: 152, title: "OpenDesign", desc: "Open-source developer platform for Figma/sketch file inspection and design data APIs.", url: "https://opendesign.dev/", category: "Design & Prototyping", tags: ["Open Source", "Design", "API"], newRelease: true },
   { id: 182, title: "Shots", desc: "Create amazing mockups for your apps, websites, designs, and screenshots.", url: "https://shots.so/", category: "Design & Prototyping", tags: ["Mockup", "Mockups", "Design", "Screenshots"], trending: true, chefsChoice: true },
-  { id: 186, title: "Social Proof Examples", desc: "Curated real-world social proof and trust-building UI examples grounded in psychology and conversion design.", url: "https://socialproofexamples.com/", category: "Design & Prototyping", tags: ["Inspiration", "Social Proof", "UI Patterns", "Conversion"], trending: true, chefsChoice: true },
+
+  // --- Design Reference & Taste ---
+  { id: 178, title: "Refero Styles", desc: "Curated real-world design styles, patterns, and visual references from top digital products.", url: "https://styles.refero.design/", category: "Design Reference & Taste", tags: ["Inspiration", "Design", "UI Patterns"], trending: true },
+  { id: 186, title: "Social Proof Examples", desc: "Curated real-world social proof and trust-building UI examples grounded in psychology and conversion design.", url: "https://socialproofexamples.com/", category: "Design Reference & Taste", tags: ["Inspiration", "Social Proof", "UI Patterns", "Conversion"], trending: true, chefsChoice: true },
+  { id: 168, title: "Screenlane", desc: "Curated UI animations, interaction flows, and visual website screen patterns.", url: "https://screenlane.com/", category: "Design Reference & Taste", tags: ["UI", "Inspiration", "Screens"] },
 
   // --- Frontend Skills for Agents ---
   { id: 149, title: "UI/UX Pro Max Skill", desc: "Design intelligence AI skill for agents to generate complete design systems and prevent bad UI.", url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill", category: "Frontend Skills for Agents", tags: ["AI Agents", "Design System", "Skills"], trending: true, newRelease: true },
@@ -109,7 +113,6 @@ export const resourcesData: Resource[] = [
   { id: 165, title: "Mixkit", desc: "Free video clips, sound effects, and motion assets for website backdrops.", url: "https://mixkit.co/", category: "Images & Videos", tags: ["Video", "Assets", "Free"] },
   { id: 166, title: "DrawKit", desc: "Hand-drawn vector illustrations and modular 2D/3D illustration kits.", url: "https://www.drawkit.com/", category: "Images & Videos", tags: ["Illustrations", "Vector", "Design"] },
   { id: 167, title: "Open Peeps", desc: "Hand-drawn illustration library with customizable poses, hair, and clothing.", url: "https://www.openpeeps.com/", category: "Images & Videos", tags: ["Illustrations", "Modular", "Open Source"] },
-  { id: 168, title: "Screenlane", desc: "Curated UI animations, interaction flows, and visual website screen patterns.", url: "https://screenlane.com/", category: "Images & Videos", tags: ["UI", "Inspiration", "Screens"] },
   { id: 169, title: "Higgsfield AI", desc: "Next-generation video creation and realistic motion models for creators.", url: "https://higgsfield.ai/", category: "Images & Videos", tags: ["AI", "Video", "Motion"], trending: true, newRelease: true },
   { id: 170, title: "Lummi", desc: "Curated free AI stock photos and digital art crafted by creators.", url: "https://www.lummi.ai/", category: "Images & Videos", tags: ["AI", "Photos", "Curated", "Free"], trending: true, newRelease: true },
 
