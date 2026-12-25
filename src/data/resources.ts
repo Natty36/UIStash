@@ -118,6 +118,7 @@ export const resourcesData: Resource[] = [
   { id: 158, title: "Remix Icon", desc: "Open-source neutral style system symbols elaborately crafted for designers and developers.", url: "https://remixicon.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "Open Source"], trending: true },
   { id: 159, title: "Iconoir", desc: "Open-source library with 1600+ unique SVG icons designed on a 24x24 grid.", url: "https://iconoir.com/", category: "Icons & Logos", tags: ["Icons", "SVG", "React"] },
   { id: 183, title: "RealFaviconGenerator", desc: "The ultimate favicon generator for all platforms, browsers, and mobile devices.", url: "https://realfavicongenerator.net/", category: "Icons & Logos", tags: ["Icons", "Favicon", "Generator", "Branding"], trending: true, chefsChoice: true, chefsOrder: 27 },
+  { id: 203, title: "Website Favicon Downloader", desc: "Fetch and download all declared website favicons in ICO, PNG, and SVG formats across every size.", url: "https://onlineminitools.com/website-favicon-downloader", category: "Icons & Logos", tags: ["Icons", "Favicon", "Downloader", "Tools"], chefsChoice: true, chefsOrder: 33 },
 
   // --- Images & Videos ---
   { id: 68, title: "Unsplash", desc: "The internet’s source of freely-usable images.", url: "https://unsplash.com/", category: "Images & Videos", tags: ["Photos", "Free"] },
