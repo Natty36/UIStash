@@ -40,6 +40,8 @@ export const resourcesData: Resource[] = [
   { id: 33, title: "Aceternity UI", desc: "Copy paste the most trending components and use them in your websites.", url: "https://ui.aceternity.com/", category: "UI Components & Blocks", tags: ["UI", "Tailwind", "Components"], trending: true },
   { id: 138, title: "Motion Primitives", desc: "Advanced interactive UI components crafted with Framer Motion and Tailwind.", url: "https://motion-primitives.com/", category: "UI Components & Blocks", tags: ["Motion", "React", "Tailwind"], trending: true, newRelease: true },
   { id: 199, title: "Planes", desc: "Animated React components built with Motion and Tailwind CSS, installable via the shadcn CLI.", url: "https://useplanes.com/", category: "UI Components & Blocks", tags: ["React", "Animation", "Tailwind", "Motion"], trending: true, newRelease: true },
+  { id: 204, title: "Componentry", desc: "Free, open-source animated React components built with TypeScript, Tailwind CSS, and Motion.", url: "https://componentry.dev/", category: "UI Components & Blocks", tags: ["React", "Animation", "Tailwind", "Motion"], newRelease: true },
+  { id: 205, title: "Skiper UI", desc: "Uncommon, animation-heavy React and Next.js components built for shadcn/ui and Tailwind CSS.", url: "https://skiper-ui.com/", category: "UI Components & Blocks", tags: ["UI", "Animation", "React", "Tailwind"], trending: true },
 
   // --- Animations & 3D ---
   { id: 3, title: "Framer Motion", desc: "Production-ready declarative animations for React.", url: "https://framer.com/motion", category: "Animations & 3D", tags: ["Animation", "React"], chefsChoice: true, chefsOrder: 6 },
